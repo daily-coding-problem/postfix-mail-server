@@ -72,6 +72,12 @@ This is a test email.
 QUIT
 ```
 
+To check the whole path at once, run [Bellows](https://github.com/cinderwood-labs/bellows). It builds the image, starts it, sends one made-up message from a second container and finds it in the queue. It needs Flox, [Colima](https://github.com/abiosoft/colima) and the Docker CLI, and nothing leaves your computer by mail.
+
+```sh
+bellows verify --repository daily-coding-problem/postfix-mail-server --base origin/main --profile local
+```
+
 ## License
 
 This project is licensed under the [PolyForm Shield License 1.0.0](https://polyformproject.org/licenses/shield/1.0.0/) -- see [LICENSE](LICENSE) for details.

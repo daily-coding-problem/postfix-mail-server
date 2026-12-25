@@ -1,5 +1,5 @@
 # Use an official Postfix image as the base image
-FROM debian:buster-slim
+FROM debian:bookworm-slim
 
 # Set environment variables for non-interactive installations
 ENV DEBIAN_FRONTEND=noninteractive
@@ -22,5 +22,7 @@ RUN postmap /etc/postfix/sasl_passwd && \
 # Expose port 25 (SMTP)
 EXPOSE 25
 
-# Start Postfix in the foreground
-CMD ["postfix", "start"]
+# Start Postfix in the foreground; `postfix start` returns at once and the container exits.
+# The relay client is chrooted, and start-fg leaves the chroot without the files it needs to
+# look up names. Copy them at start, because Docker writes them only then.
+CMD ["sh", "-c", "cp /etc/hosts /etc/nsswitch.conf /etc/resolv.conf /etc/services /var/spool/postfix/etc/ && exec postfix start-fg"]
