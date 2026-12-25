@@ -26,10 +26,11 @@ for _ in {1..30}; do
 done
 [[ $(docker logs mail 2>&1) == *"daemon started"* && $(docker inspect -f '{{.State.Running}}' mail) = true ]] ||
   { echo "Postfix is not running"; docker logs mail; exit 1; }
+# The client prints each line it sends after "> "; brand/source/build.js draws the banner from that.
 docker run --rm --network check --entrypoint bash check -c "
   exec 3<>/dev/tcp/mail/25; read -t 20 -r l <&3; echo \"\$l\"
   case \$l in 220*) ;; *) exit 1;; esac
-  for c in 'HELO check' 'MAIL FROM:<a@example.com>' 'RCPT TO:<b@example.com>' 'DATA' \$'Subject: check\r\n\r\nhello\r\n.' 'QUIT'; do printf '%s\r\n' \"\$c\" >&3; read -t 20 -r l <&3; echo \"\$l\"; case \$l in [23]*) ;; *) exit 1;; esac; done"
+  for c in 'HELO check' 'MAIL FROM:<a@example.com>' 'RCPT TO:<b@example.com>' 'DATA' \$'Subject: check\r\n\r\nhello\r\n.' 'QUIT'; do printf '%s\r\n' \"\$c\" >&3; printf '%b\n' \"\$c\" | sed 's/^/> /'; read -t 20 -r l <&3; echo \"\$l\"; case \$l in [23]*) ;; *) exit 1;; esac; done"
 # The queue shows why a message waits only after the first delivery attempt.
 for _ in {1..30}; do
   queue=$(docker exec mail postqueue -p)
