@@ -20,10 +20,15 @@ smtp_sasl_password_maps = hash:/etc/postfix/sasl_passwd
 myhostname = localhost
 alias_maps = hash:/etc/aliases
 alias_database = hash:/etc/aliases
-myorigin = /etc/mailname
+myorigin = $myhostname
 mydestination = localhost, $myhostname, localhost.localdomain, localhost
-mynetworks = 127.0.0.0/8 [::1]/128
+# Other containers on the same Docker network may send; `mynetworks` would override this
+mynetworks_style = subnet
+smtpd_relay_restrictions = permit_mynetworks, reject_unauth_destination
 mailbox_size_limit = 0
 recipient_delimiter = +
 inet_interfaces = all
 inet_protocols = all
+
+# Log to the container output
+maillog_file = /dev/stdout
