@@ -8,8 +8,10 @@ set -euo pipefail
 vm=postfix-check-$$
 # Set before the start, so a machine that only half started is deleted too.
 trap 'colima delete --force --data "$vm" >/dev/null 2>&1 || colima delete --force "$vm"' EXIT
-colima start "$vm" --cpu 2 --memory 2 --disk 10 --activate=false
-export DOCKER_HOST="unix://$HOME/.colima/$vm/docker.sock"
+colima start "$vm" --runtime docker --cpu 2 --memory 2 --disk 10 --activate=false
+# Colima's folder differs between systems, so ask the context it made where the socket is.
+DOCKER_HOST=$(docker context inspect "colima-$vm" --format '{{.Endpoints.docker.Host}}')
+export DOCKER_HOST
 docker build -q -t check .
 docker network create --internal check >/dev/null
 # The relay's name leads to a container with no mail server, so a refused connection shows that
