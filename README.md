@@ -10,12 +10,12 @@
 </p>
 
 <p>
-  <a href="postfix/main.cf"><img src="https://img.shields.io/badge/Postfix-mail%20server-DDD7F4?style=flat-square&labelColor=211B42" alt="Runs Postfix"></a>
-  <a href="Dockerfile"><img src="https://img.shields.io/badge/Docker-image-DDD7F4?style=flat-square&labelColor=211B42&logo=docker&logoColor=DDD7F4" alt="Built as a Docker image"></a>
-  <a href="docker-compose.yml"><img src="https://img.shields.io/badge/Docker%20Compose-run-DDD7F4?style=flat-square&labelColor=211B42&logo=docker&logoColor=DDD7F4" alt="Runs with Docker Compose"></a>
-  <a href="scripts/smoke.sh"><img src="https://img.shields.io/badge/Bash-check-DDD7F4?style=flat-square&labelColor=211B42&logo=gnubash&logoColor=DDD7F4" alt="Checked by a Bash script"></a>
-  <a href=".flox/env/manifest.toml"><img src="https://img.shields.io/badge/Flox-dev%20env-DDD7F4?style=flat-square&labelColor=211B42" alt="Developed and checked with Flox"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/PolyForm%20Shield%201.0.0-license-DDD7F4?style=flat-square&labelColor=211B42" alt="PolyForm Shield 1.0.0 license"></a>
+  <a href="postfix/main.cf"><img src="https://img.shields.io/badge/Postfix-mail%20server-FFCDB8?style=flat-square&labelColor=17121F" alt="Runs Postfix"></a>
+  <a href="Dockerfile"><img src="https://img.shields.io/badge/Docker-image-FFCDB8?style=flat-square&labelColor=17121F&logo=docker&logoColor=FFCDB8" alt="Built as a Docker image"></a>
+  <a href="docker-compose.yml"><img src="https://img.shields.io/badge/Docker%20Compose-run-FFCDB8?style=flat-square&labelColor=17121F&logo=docker&logoColor=FFCDB8" alt="Runs with Docker Compose"></a>
+  <a href="scripts/smoke.sh"><img src="https://img.shields.io/badge/Bash-check-FFCDB8?style=flat-square&labelColor=17121F&logo=gnubash&logoColor=FFCDB8" alt="Checked by a Bash script"></a>
+  <a href=".flox/env/manifest.toml"><img src="https://img.shields.io/badge/Flox-dev%20env-FFCDB8?style=flat-square&labelColor=17121F" alt="Developed and checked with Flox"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/PolyForm%20Shield%201.0.0-license-FFCDB8?style=flat-square&labelColor=17121F" alt="PolyForm Shield 1.0.0 license"></a>
 </p>
 
 This project sets up a Postfix mail server using Docker and [mailtrap](https://mailtrap.io). The mail server can be used by other services to send emails.
